@@ -78,18 +78,25 @@ function handleNavigation() {
     updateNavigation();
 }
 
+// Hide a "Scroll for more" note once a scrollable container reaches the end
+function setupScrollHint(containerSelector, hintSelector) {
+    const scrollEl = document.querySelector(containerSelector);
+    const hintEl = document.querySelector(hintSelector);
+    if (!scrollEl || !hintEl) return;
+
+    const updateHint = () => {
+        const atEnd = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 8;
+        hintEl.classList.toggle('hidden', atEnd);
+    };
+
+    scrollEl.addEventListener('scroll', updateHint);
+    updateHint();
+}
+
 // Initialize everything on load
 document.addEventListener('DOMContentLoaded', () => {
     initializeTheme();
     handleNavigation();
-
-    // Hide the "Scroll for more" note once the news box is scrolled to the end
-    const newsScroll = document.querySelector('.news-scroll');
-    const newsMore = document.querySelector('.news-more');
-    if (newsScroll && newsMore) {
-        newsScroll.addEventListener('scroll', () => {
-            const atEnd = newsScroll.scrollTop + newsScroll.clientHeight >= newsScroll.scrollHeight - 8;
-            newsMore.classList.toggle('hidden', atEnd);
-        });
-    }
+    setupScrollHint('.news-scroll', '.news-more');
+    setupScrollHint('.awards-scroll', '.awards-more');
 });
