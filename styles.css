@@ -616,6 +616,16 @@ footer p {
     opacity: 0.75;
 }
 
+.award-card-content strong {
+    border-radius: 6px;
+    padding: 0.25rem 0.35rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--border-color);
+    background: var(--link-color);
+    color: var(--bg-color);
+    opacity: 0.85;
+}
+
 .award-card-title {
     font-weight: 600;
     margin-bottom: 0.35rem;
